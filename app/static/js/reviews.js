@@ -3,12 +3,18 @@ const list = document.getElementById("reviewList");
 const message = document.getElementById("reviewMsg");
 const ratingInputs = [...reviewForm.querySelectorAll('input[name="rating"]')];
 
+function highlightRating(rating) {
+  ratingInputs.forEach((input) => {
+    input.nextElementSibling.classList.toggle("selected", Number(input.value) <= rating);
+  });
+}
+
 ratingInputs.forEach((input) => {
-  input.addEventListener("change", () => {
-    const selectedRating = Number(input.value);
-    ratingInputs.forEach((item) => {
-      item.nextElementSibling.classList.toggle("selected", Number(item.value) <= selectedRating);
-    });
+  input.addEventListener("change", () => highlightRating(Number(input.value)));
+  input.nextElementSibling.addEventListener("mouseenter", () => highlightRating(Number(input.value)));
+  input.nextElementSibling.addEventListener("mouseleave", () => {
+    const checked = reviewForm.querySelector('input[name="rating"]:checked');
+    highlightRating(checked ? Number(checked.value) : 0);
   });
 });
 
@@ -56,7 +62,7 @@ reviewForm.addEventListener("submit", async (event) => {
       return;
     }
     reviewForm.reset();
-    ratingInputs.forEach((item) => item.nextElementSibling.classList.remove("selected"));
+    highlightRating(0);
     message.textContent = "Thank you for your review!";
     loadReviews();
   } catch {
