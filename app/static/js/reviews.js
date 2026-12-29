@@ -22,7 +22,7 @@ function add(parent, tag, text, className) {
 
 async function loadReviews() {
   try {
-    const res = await fetch("/api/reviews");
+    const res = await fetch(`/api/reviews?ts=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error();
     const data = await res.json();
     document.getElementById("statReviews").textContent = data.count;

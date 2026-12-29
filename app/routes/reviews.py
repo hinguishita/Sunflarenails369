@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func
 from uuid import uuid4
@@ -18,8 +19,12 @@ def list_reviews():
     with SessionLocal() as db:
         rows = db.query(Review).order_by(Review.id.desc()).limit(20).all()
         count, average = db.query(func.count(Review.id), func.avg(Review.rating)).one()
-        return {"count": count, "average": average or 0,
-                "reviews": [{"name": r.name, "rating": r.rating, "text": r.text} for r in rows]}
+        response = {"count": count, "average": average or 0,
+                    "reviews": [{"name": r.name, "rating": r.rating, "text": r.text} for r in rows]}
+        return JSONResponse(
+            content=response,
+            headers={"Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache"},
+        )
 
 
 @router.post("/reviews", status_code=201)
