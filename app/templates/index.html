@@ -98,27 +98,11 @@
         </div>
         <div class="stats-row">
           <div class="stat"><b id="statReviews">0</b>reviews</div>
-          <div class="stat"><b id="statRating">–</b>average rating out of 5</div>
         </div>
         <div class="review-layout">
           <div id="reviewList"></div>
           <form id="reviewForm" class="panel" autocomplete="off">
             <label class="field-label">Your name<input name="name" class="field-input" required minlength="2" maxlength="60"></label>
-            <fieldset class="rating-field">
-              <legend class="field-label">Rating</legend>
-              <div class="star-rating" role="radiogroup" aria-label="Rating">
-                <input type="radio" name="rating" id="rating-1" value="1" required>
-                <label for="rating-1" title="1 star">★</label>
-                <input type="radio" name="rating" id="rating-2" value="2">
-                <label for="rating-2" title="2 stars">★</label>
-                <input type="radio" name="rating" id="rating-3" value="3">
-                <label for="rating-3" title="3 stars">★</label>
-                <input type="radio" name="rating" id="rating-4" value="4">
-                <label for="rating-4" title="4 stars">★</label>
-                <input type="radio" name="rating" id="rating-5" value="5">
-                <label for="rating-5" title="5 stars">★</label>
-              </div>
-            </fieldset>
             <label class="field-label">Your review<textarea name="text" class="field-input" rows="3" required maxlength="400" placeholder="Share your experience" spellcheck="false" autocomplete="off" style="font-family:inherit;resize:vertical;"></textarea></label>
             <button type="submit" class="btn-primary">Post review</button>
             <p id="reviewMsg" role="status" style="font-size:0.85rem;"></p>

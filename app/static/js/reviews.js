@@ -1,22 +1,6 @@
 const reviewForm = document.getElementById("reviewForm");
 const list = document.getElementById("reviewList");
 const message = document.getElementById("reviewMsg");
-const ratingInputs = [...reviewForm.querySelectorAll('input[name="rating"]')];
-
-function highlightRating(rating) {
-  ratingInputs.forEach((input) => {
-    input.nextElementSibling.classList.toggle("selected", Number(input.value) <= rating);
-  });
-}
-
-ratingInputs.forEach((input) => {
-  input.addEventListener("change", () => highlightRating(Number(input.value)));
-  input.nextElementSibling.addEventListener("mouseenter", () => highlightRating(Number(input.value)));
-  input.nextElementSibling.addEventListener("mouseleave", () => {
-    const checked = reviewForm.querySelector('input[name="rating"]:checked');
-    highlightRating(checked ? Number(checked.value) : 0);
-  });
-});
 
 function add(parent, tag, text, className) {
   const el = document.createElement(tag);
@@ -32,12 +16,10 @@ async function loadReviews() {
     if (!res.ok) throw new Error();
     const data = await res.json();
     document.getElementById("statReviews").textContent = data.count;
-    document.getElementById("statRating").textContent = data.count ? data.average.toFixed(1) : "–";
     list.replaceChildren();
     if (!data.reviews.length) add(list, "p", "No reviews yet. Be the first!", "review");
     data.reviews.forEach((r) => {
       const card = add(list, "article", "", "review");
-      add(card, "div", "★".repeat(r.rating) + "☆".repeat(5 - r.rating), "stars");
       add(card, "p", r.text);
       add(card, "strong", r.name);
     });
@@ -49,7 +31,6 @@ async function loadReviews() {
 reviewForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const entry = Object.fromEntries(new FormData(reviewForm));
-  entry.rating = Number(entry.rating);
   try {
     const res = await fetch("/api/reviews", {
       method: "POST",
@@ -62,7 +43,6 @@ reviewForm.addEventListener("submit", async (event) => {
       return;
     }
     reviewForm.reset();
-    highlightRating(0);
     message.textContent = "Thank you for your review!";
     loadReviews();
   } catch {
@@ -72,4 +52,3 @@ reviewForm.addEventListener("submit", async (event) => {
 
 loadReviews();
 reviewForm.reset();
-highlightRating(0);

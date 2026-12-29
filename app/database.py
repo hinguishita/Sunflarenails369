@@ -42,7 +42,7 @@ class Review(Base):
     id = Column(Integer, primary_key=True)
     phone = Column(String, unique=True, nullable=False)   # one review per customer
     name = Column(String, nullable=False)
-    rating = Column(Integer, nullable=False)
+    rating = Column(Integer, nullable=True)
     text = Column(String, nullable=False)
 
 
