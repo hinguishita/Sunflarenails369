@@ -71,3 +71,5 @@ reviewForm.addEventListener("submit", async (event) => {
 });
 
 loadReviews();
+reviewForm.reset();
+highlightRating(0);
