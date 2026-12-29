@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand }} by Mahek</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-btn" aria-label="Sunflare Nails Home">
+        <img class="brand-badge" src="/static/images/logo.jpg" alt="">
+        <span>
+          <span class="brand-name">Sunflare Nails</span>
+          <span class="brand-sub">by Mahek</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="/" class="nav-link{% if active == 'home' %} is-active{% endif %}" data-nav="home">Home</a>
+        <a href="/work" class="nav-link{% if active == 'work' %} is-active{% endif %}" data-nav="work">Work of Nails</a>
+        <a href="/book" class="nav-link nav-cta{% if active == 'book' %} is-active{% endif %}" data-nav="book">Book Appointment</a>
+      </nav>
+
+      <button id="menuToggle" class="mobile-toggle" aria-label="Toggle Menu">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <a href="/">1. Home — Introduction &amp; How to Use</a>
+      <a href="/work">2. Work of Nails — My Work</a>
+      <a href="/book" style="font-weight:700">3. Book Appointment</a>
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p style="font-family: 'Dancing Script', Georgia, cursive; font-size: 1.6rem; color: var(--white);">Sunflare Nails by Mahek</p>
+        <p style="font-size: 0.8rem; margin-top: 4px;">Golden-Hour Nail Studio • FastAPI, Google Calendar &amp; WhatsApp Cloud API</p>
+      </div>
+      <div style="display: flex; gap: 18px; font-size: 0.85rem;">
+        <a href="/">Home</a>
+        <a href="/work">Work of Nails</a>
+        <a href="/book">Book</a>
+        <a href="https://www.instagram.com/sunflare_nails?fqnt=MXQ5aWlubmN6dHY2ag==" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/{{ wa_number }}?text=Hi" target="_blank" rel="noopener" class="wa-fab" aria-label="Chat on WhatsApp">
+    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/>
+    </svg>
+    <span>WhatsApp us</span>
+  </a>
+
+  <script src="/static/js/site.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

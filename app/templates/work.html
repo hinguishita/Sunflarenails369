@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">My Work</span>
+      <h1 class="section-title">Work of Sunflare Nails</h1>
+      <p class="section-sub">Explore Sunflare nail designs and choose a service to book.</p>
+    </div>
+
+    <div class="portfolio-grid">
+      {% for item in portfolio %}
+      <article class="portfolio-card" data-service="{{ item.service }}">
+        <div class="card-visual nail-gloss">
+          <span class="card-badge">{{ services[item.service].category }}</span>
+          <img src="{{ item.image }}" alt="{{ item.title }}" class="portfolio-photo">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3 style="font-size:1.18rem;">{{ item.title }}</h3>
+          </div>
+          <p style="font-size:0.86rem;color:var(--bronze);margin-top:8px;">{{ item.desc }}</p>
+          <div class="card-footer">
+            <a class="card-link" href="/book?service={{ item.service }}">Book This Service →</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

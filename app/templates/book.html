@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-block">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Live Calendar + WhatsApp</span>
+      <h1 class="section-title">Book Your Appointment</h1>
+      <p class="section-sub">Choose a date to see open slots, lock your time, and get a WhatsApp confirmation.</p>
+    </div>
+
+    <div class="booking-grid">
+      <aside class="panel">
+        <h2 style="font-size:1.45rem;">Website vs. WhatsApp Booking</h2>
+        <ul class="guide-list">
+          <li class="guide-item"><span class="guide-dot">1</span><span><strong>Website:</strong> Pick a service and date, tap an open slot, enter your name and WhatsApp number.</span></li>
+          <li class="guide-item"><span class="guide-dot">2</span><span><strong>Live slot locking:</strong> Booked times are crossed out so they cannot be taken twice.</span></li>
+          <li class="guide-item"><span class="guide-dot">3</span><span><strong>WhatsApp:</strong> Send "book" to us and choose from the lists.</span></li>
+        </ul>
+        <div class="wa-card-callout">
+          <p style="font-size:0.9rem;font-weight:700;color:#065F46;">Prefer booking in WhatsApp?</p>
+          <a href="https://wa.me/{{ wa_number }}?text=book" target="_blank" rel="noopener" class="btn-primary" style="margin-top:12px;padding:9px 18px;font-size:0.82rem;background:#047857;">Book on WhatsApp</a>
+        </div>
+      </aside>
+
+      <div class="panel">
+        <form id="bookingForm" style="display:flex;flex-direction:column;gap:18px;">
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="name">Full Name</label>
+              <input id="name" name="name" required minlength="2" maxlength="60" placeholder="Ananya Sharma" class="field-input">
+            </div>
+            <div>
+              <label class="field-label" for="phone">WhatsApp Number</label>
+              <input id="phone" name="phone" type="tel" required placeholder="+91 98765 43210" class="field-input">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="service">Nail Service</label>
+              <select id="service" name="service" class="field-input">
+                {% for key, s in services.items() %}
+                <option value="{{ key }}">{{ s.name }} — ₹{{ "{:,}".format(s.price) }} ({{ s.minutes }} min)</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="day">Preferred Date</label>
+              <input id="day" name="day" type="date" required class="field-input">
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <span class="field-label" style="margin:0;">Available Time Slots</span>
+              <span id="slotStatus" style="font-size:0.74rem;color:var(--bronze);"></span>
+            </div>
+            <div id="slotsGrid" class="slots-grid"></div>
+          </div>
+          <button type="submit" class="btn-primary btn-shimmer" style="width:100%;padding:14px 24px;">Confirm Appointment &amp; Sync Calendar</button>
+        </form>
+
+        <div id="confirmation" class="confirm-banner hidden" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/booking.js"></script>{% endblock %}

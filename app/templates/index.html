@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="hero-section">
+      <div class="ambient-orb orb-sun"></div>
+      <div class="ambient-orb orb-coral"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-reveal delay-1">
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              Live Google Calendar &amp; WhatsApp Automation
+            </span>
+          </div>
+
+          <h1 class="hero-reveal delay-2 hero-title">
+            Golden Hour Nails.<br />
+            <em>Booked in Seconds.</em>
+          </h1>
+
+          <p class="hero-reveal delay-3 hero-copy">
+            Welcome to <strong style="color: var(--espresso);">Sunflare Nails</strong>—a warm golden-hour solar nail studio. Browse radiant sets, check live Google Calendar availability, and confirm directly through WhatsApp automation.
+          </p>
+
+          <div class="hero-reveal delay-4 hero-actions">
+            <a href="/book" class="btn-primary btn-shimmer">
+              Book Appointment
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="/work" class="btn-secondary">
+              Explore Nail Work
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap">
+          <svg class="sparkle-float" style="position:absolute;top:-14px;left:18px;width:24px;height:24px;color:var(--amber);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/>
+          </svg>
+          <svg class="sparkle-float-alt" style="position:absolute;bottom:24px;right:12px;width:20px;height:20px;color:var(--coral-flare);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z"/>
+          </svg>
+
+          <div class="hero-float hero-card nail-gloss">
+            <img src="/static/images/logo.jpg" alt="Sunflare Nails by Mahek">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="reveal-on-scroll section-header">
+          <span class="eyebrow">Simple 3-Step Guide</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-sub">
+            Go from golden-hour inspiration to a confirmed appointment on the web or directly inside WhatsApp.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="reveal-on-scroll step-card">
+            <div class="step-num">1</div>
+            <h3 style="font-size: 1.25rem; color: var(--espresso);">Browse Sunflare Designs</h3>
+            <p style="font-size: 0.9rem; color: var(--bronze); margin-top: 8px;">
+              Open <strong>Work of Nails</strong> to filter Solar Gel, Nail Art, French Tips, and Bridal packages with clear pricing and durations.
+            </p>
+            <a href="/work" class="step-link">View Nail Work →</a>
+          </article>
+
+          <article class="reveal-on-scroll step-card" style="transition-delay: 0.1s;">
+            <div class="step-num">2</div>
+            <h3 style="font-size: 1.25rem; color: var(--espresso);">Check Live Calendar Slots</h3>
+            <p style="font-size: 0.9rem; color: var(--bronze); margin-top: 8px;">
+              Head to <strong>Book Appointment</strong> to pick a date and choose from open time slots—or send "book" to our WhatsApp bot.
+            </p>
+            <a href="/book" class="step-link">Check Live Slots →</a>
+          </article>
+
+          <article class="reveal-on-scroll step-card" style="transition-delay: 0.2s;">
+            <div class="step-num">3</div>
+            <h3 style="font-size: 1.25rem; color: var(--espresso);">Instant WhatsApp Confirmation</h3>
+            <p style="font-size: 0.9rem; color: var(--bronze); margin-top: 8px;">
+              Booked slots lock immediately on Google Calendar and trigger an automated WhatsApp confirmation template to the customer.
+            </p>
+            <a href="https://wa.me/{{ wa_number }}?text=Hi" target="_blank" rel="noopener" class="step-link" style="color: #047857;">Try WhatsApp Bot →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Happy Hands</span>
+          <h2 class="section-title">Customer Reviews</h2>
+          <p class="section-sub">Booked with us? Tell others how it went.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><b id="statReviews">0</b>reviews</div>
+          <div class="stat"><b id="statRating">–</b>average rating out of 5</div>
+        </div>
+        <div class="review-layout">
+          <div id="reviewList"></div>
+          <form id="reviewForm" class="panel">
+            <label class="field-label">Your name<input name="name" class="field-input" required minlength="2" maxlength="60"></label>
+            <fieldset class="rating-field">
+              <legend class="field-label">Rating</legend>
+              <div class="star-rating" role="radiogroup" aria-label="Rating">
+                <input type="radio" name="rating" id="rating-1" value="1" required>
+                <label for="rating-1" title="1 star">★</label>
+                <input type="radio" name="rating" id="rating-2" value="2">
+                <label for="rating-2" title="2 stars">★</label>
+                <input type="radio" name="rating" id="rating-3" value="3">
+                <label for="rating-3" title="3 stars">★</label>
+                <input type="radio" name="rating" id="rating-4" value="4">
+                <label for="rating-4" title="4 stars">★</label>
+                <input type="radio" name="rating" id="rating-5" value="5">
+                <label for="rating-5" title="5 stars">★</label>
+              </div>
+            </fieldset>
+            <label class="field-label">Your review<textarea name="text" class="field-input" rows="3" required maxlength="400" style="font-family:inherit"></textarea></label>
+            <button type="submit" class="btn-primary">Post review</button>
+            <p id="reviewMsg" role="status" style="font-size:0.85rem;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/reviews.js"></script>{% endblock %}
